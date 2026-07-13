@@ -28,7 +28,7 @@ jobs:
             npm run test:qml
             npm run lint:qml
           "
-      - uses: peter-evans/create-pull-request@v7
+      - uses: peter-evans/create-pull-request@v8
         with:
           commit-message: "chore: update MARTA stop names"
           title: "chore: update MARTA stop names"

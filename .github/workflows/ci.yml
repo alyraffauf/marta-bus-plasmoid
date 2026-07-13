@@ -43,7 +43,7 @@ jobs:
             kpackagetool6 --type Plasma/Applet --install dist/marta-bus-arrivals-*.plasmoid
             kpackagetool6 --type Plasma/Applet --list | grep -Fx io.github.alyraffauf.martabusarrivals
           "
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: marta-bus-arrivals-pr-package
           path: |

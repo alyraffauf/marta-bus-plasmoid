@@ -51,7 +51,7 @@ The settings page also controls:
 
 Arrival predictions come from MARTA's GTFS-Realtime trip-update feed. Official stop names are generated from MARTA's static GTFS feed and bundled with the widget so the applet never needs to download and unpack the 20 MB archive while running.
 
-The widget does not use accounts, analytics, or remote storage. Configured stop IDs are retained only in the local Plasma widget configuration. The MARTA rainbow mark is used with MARTA's authorization and does not imply MARTA endorsement.
+The widget does not use accounts, analytics, or remote storage. Configured stop IDs are retained only in the local Plasma widget configuration. Not endorsed by MARTA.
 
 ## Troubleshooting
 

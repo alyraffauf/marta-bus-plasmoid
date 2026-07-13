@@ -1,0 +1,43 @@
+name: Update Stop Names
+
+on:
+  schedule:
+    - cron: "17 4 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      # PRs created with GITHUB_TOKEN do not trigger the pull_request CI
+      # workflow, so run the full test suite (including the QML tests that
+      # load the regenerated module) before opening the PR.
+      - name: Refresh static GTFS stop names
+        run: |
+          nix develop .#ci -c bash -euo pipefail -c "
+            node update-stop-names.mjs
+            npm test
+            npm run test:qml
+            npm run lint:qml
+          "
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore: update MARTA stop names"
+          title: "chore: update MARTA stop names"
+          body: |
+            Updates the generated stop-name lookup from MARTA's current static GTFS feed.
+
+            Review the generated data before merging. Note: PRs opened with
+            `GITHUB_TOKEN` do not trigger the CI workflow — close and reopen
+            this PR (or push to its branch) to run CI, though the full test
+            suite already ran before this PR was created.
+          branch: automation/update-marta-stop-names
+          delete-branch: true

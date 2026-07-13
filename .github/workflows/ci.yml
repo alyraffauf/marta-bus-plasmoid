@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run Node and QML tests
+        run: |
+          nix develop .#ci -c bash -euo pipefail -c "
+            node --check update-stop-names.mjs
+            node --check scripts/package.mjs
+            node --check scripts/verify-release-version.mjs
+            npm test
+            npm run test:qml
+          "
+      - name: Check formatting and QML imports
+        run: |
+          nix develop .#ci -c bash -euo pipefail -c "
+            npm run format:check
+            npm run lint:qml
+            actionlint
+          "
+      - name: Build and validate package
+        run: |
+          nix develop .#ci -c bash -euo pipefail -c "
+            npm run package
+            unzip -t dist/marta-bus-arrivals-*.plasmoid
+            (cd dist && sha256sum --check SHA256SUMS)
+            export XDG_DATA_HOME=\"\$PWD/.ci-data\"
+            mkdir -p \"\$XDG_DATA_HOME\"
+            kpackagetool6 --type Plasma/Applet --install dist/marta-bus-arrivals-*.plasmoid
+            kpackagetool6 --type Plasma/Applet --list | grep -Fx io.github.alyraffauf.martabusarrivals
+          "
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marta-bus-arrivals-pr-package
+          path: |
+            dist/*.plasmoid
+            dist/SHA256SUMS

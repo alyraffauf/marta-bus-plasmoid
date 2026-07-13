@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+
+  <group name="General">
+    <entry name="refreshInterval" type="Int">
+      <default>30</default>
+      <min>15</min>
+      <max>300</max>
+    </entry>
+    <entry name="maxArrivals" type="Int">
+      <default>3</default>
+      <min>1</min>
+      <max>12</max>
+    </entry>
+  </group>
+
+  <group name="Stops">
+    <entry name="stopIds" type="StringList">
+    </entry>
+    <entry name="stopLabels" type="StringList">
+    </entry>
+  </group>
+
+</kcfg>

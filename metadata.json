@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Aly"
+            }
+        ],
+        "Category": "Online Services",
+        "Description": "Real-time MARTA bus arrivals",
+        "Description[en_GB]": "Real-time MARTA bus arrivals",
+        "Icon": "map-globe",
+        "Id": "io.github.alyraffauf.martabusarrivals",
+        "License": "BSD-3-Clause",
+        "Name": "MARTA Bus Arrivals",
+        "Name[en_GB]": "MARTA Bus Arrivals",
+        "Version": "0.1.0",
+        "Website": "https://itsmarta.com"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

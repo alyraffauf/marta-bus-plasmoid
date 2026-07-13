@@ -1,0 +1,5 @@
+dist/
+*.plasmoid
+.direnv/
+result
+result-*

@@ -1,0 +1,16 @@
+{
+  "name": "marta-bus-arrivals",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/node/*.test.mjs",
+    "test:qml": "qmltestrunner -platform offscreen -input tests/qml",
+    "format:check": "node scripts/check-qml-format.mjs",
+    "lint:qml": "qmllint contents/ui/main.qml contents/ui/components/*.qml contents/ui/config/*.qml",
+    "package": "node scripts/package.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
